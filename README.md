@@ -14,7 +14,7 @@ More certification levels will follow as the project progresses.
 
 ## Repo Structure
 
-This repository is organized according to [SCS-0002-v1](https://github.com/SovereignCloudStack/standards/blob/main/Standards/scs-0002-v2-standards-docs-org.md).
+This repository is organized according to [SCS-0002-v2](https://github.com/SovereignCloudStack/standards/blob/main/Standards/scs-0002-v2-standards-docs-org.md).
 
 ### Standards
 
