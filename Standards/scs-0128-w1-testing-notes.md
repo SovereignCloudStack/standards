@@ -42,9 +42,23 @@ Further exceptions may be made in the future.
 
 To support you in running Tempest, the SCS community has included it in the
 [compliance check image](https://github.com/SovereignCloudStack/standards/pkgs/container/scs-compliance-check).
-The image contains an initialized Tempest workspace at `/tempest`,
+
+### Manual approach via docker
+
+First, you need to assemble the necessary configuration files and set up OpenStack resources accordingly.
+
+You can refer to the scs-verify
+[tempest.conf](https://gitlab.com/alasca.cloud/focis/experiments/scs-verify/-/blob/devel/templates/scs-0128-tempest-configmap.yaml?ref_type=heads)
+and
+[accounts.yaml](https://gitlab.com/alasca.cloud/focis/experiments/scs-verify/-/tree/devel?ref_type=heads#scs-0128-tempest-tests)
+templates as something to start off from.
+
+The `scs-compliance-check` image contains an initialized Tempest workspace at `/tempest`,
 so you can mount your configuration files and run the tempest command there like so:
-`tempest run --load-list /scs-compliance/iaas/scs_0128_e2e_testing/tempest-tests-non-admin.lst`
+
+`docker run --rm -w /tempest --entrypoint tempest -v ./tempest.conf:/tempest/etc/tempest.conf:ro -v ./accounts.yaml:/tempest/accounts.yaml:rw ghcr.io/sovereigncloudstack/scs-compliance-check:main run --serial --load-list /scs-compliance/iaas/scs_0128_e2e_testing/tempest-tests-non-admin.lst | tee scs-0128.log`
+
+The resulting `scs-0128.log` contains all information about passed, skipped or failed test cases the SCS certification body needs to verify your compliance with SCS-0128.
 
 ### Via the scs-verify Helm chart
 
@@ -54,9 +68,3 @@ not just K8s-based ones.
 
 It provides an [opinionated configuration preset](https://gitlab.com/alasca.cloud/focis/experiments/scs-verify/-/blob/devel/values.yaml)
 that aims to work on any SCS-compatible IaaS compliant cloud with minimal user input and setup and does not require admin permissions.
-
-You can also use its
-[tempest.conf](https://gitlab.com/alasca.cloud/focis/experiments/scs-verify/-/blob/devel/templates/scs-0128-tempest-configmap.yaml?ref_type=heads)
-and
-[accounts.yaml](https://gitlab.com/alasca.cloud/focis/experiments/scs-verify/-/tree/devel?ref_type=heads#scs-0128-tempest-tests)
-templates for your own non-Helm setup.
