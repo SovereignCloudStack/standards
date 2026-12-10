@@ -32,6 +32,7 @@ The REQUIRED tests are listed in
 
 Tempest MUST NOT report any _failed_ test cases;
 likewise, it MUST NOT report any _skipped_ test cases, except for well-founded cases.
+(Refer to the supplement for the current list of acceptable exceptions.)
 
 ## Rationale
 
