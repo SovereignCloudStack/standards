@@ -35,6 +35,19 @@ exceptions have been agreed upon:
 
   Note: Windows users could circumvent this feature by switching to cloud-ready images such as
   the [cloudbase.it](https://cloudbase.it/windows-cloud-images/) ones (no endorsement).
+- all tests that will be skipped when `image_format_enforcement` is enabled (section
+  `image-feature-enabled` in Tempest configuration):
+
+  - `tempest.api.image.v2.test_images.ListUserImagesTest.test_get_image_schema`
+  - `tempest.api.image.v2.test_images.ListUserImagesTest.test_get_images_schema`
+  - `tempest.api.image.v2.test_images.ListUserImagesTest.test_list_images_param_container_format`
+  - `tempest.api.image.v2.test_images.ListUserImagesTest.test_list_images_param_disk_format`
+  - `tempest.api.image.v2.test_images.ListUserImagesTest.test_list_images_param_limit`
+  - `tempest.api.image.v2.test_images.ListUserImagesTest.test_list_images_param_min_max_size`
+  - `tempest.api.image.v2.test_images.ListUserImagesTest.test_list_images_param_size`
+  - `tempest.api.image.v2.test_images.ListUserImagesTest.test_list_images_param_status`
+  - `tempest.api.image.v2.test_images.ListUserImagesTest.test_list_images_param_visibility`
+  - `tempest.api.image.v2.test_images.ListUserImagesTest.test_list_no_params`
 
 Further exceptions may be made in the future.
 
