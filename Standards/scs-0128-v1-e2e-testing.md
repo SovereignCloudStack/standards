@@ -25,7 +25,7 @@ work as expected.
 
 ## Regulations
 
-The end-to-end testing is performed using [Tempest](https://docs.openstack.org/tempest/latest/index.html).
+The end-to-end testing is performed using [Tempest](https://docs.openstack.org/tempest/latest/index.html). See the [supplement](https://docs.scs.community/standards/scs-0128-w1-testing-notes) for instructions on running Tempest against your own cluster.
 
 The REQUIRED tests are listed in
 [Tests/iaas/scs_0128_e2e_testing/tempest-tests-non-admin.lst](https://raw.githubusercontent.com/SovereignCloudStack/standards/refs/heads/main/Tests/iaas/scs_0128_e2e_testing/tempest-tests-non-admin.lst).
