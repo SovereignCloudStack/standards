@@ -108,11 +108,11 @@ clusters:
         garden_api_server: "{{ clouds_conf.scaleup_api_server }}"
         garden_ca_data: "{{ clouds_conf.scaleup_ca_data }}"
         garden_token: "{{ clouds_conf.scaleup_token }}"
-  scaleup-1.34:
+  scaleup-1.37:
     kind: gardener
     config:
-      name: 'scaleup-1-34'  # explicit name because dot in name not permissible
-      kubernetesVersion: '1.34'
+      name: 'scaleup-1-37'  # explicit name because dot in name not permissible
+      kubernetesVersion: '1.37'
       autoVars: scaleup  # determine vars.kubernetes_version automatically using kubernetesVersion
       templates:
         shoot: shoot.yaml
