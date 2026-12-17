@@ -185,6 +185,9 @@ def run(cfg, scopes, subjects, sections, preset, num_workers, monitor_url, repor
     else:
         scopes = [scope.strip() for scope in scopes.split(',')] if scopes else []
         subjects = [subject.strip() for subject in subjects.split(',')] if subjects else []
+    if not subjects:
+        logger.warning('Nothing to do: empty list of subjects.')
+        return 0
     if not scopes or not subjects:
         raise click.UsageError('both scope(s) and subject(s) must be non-empty')
     if sections == '.auto':
@@ -227,7 +230,8 @@ def _run_command_for_subjects(cfg, subjects, preset, num_workers, command):
     else:
         subjects = [subject.strip() for subject in subjects.split(',')] if subjects else []
     if not subjects:
-        raise click.UsageError('subject(s) must be non-empty')
+        logger.warning('Nothing to do: empty list of subjects.')
+        return 0
     logger.debug(f'running {command} for subject(s) {", ".join(subjects)}, num_workers: {num_workers}')
     m = getattr(cfg, f'build_{command}_command')
     commands = [m(subject) for subject in subjects]
