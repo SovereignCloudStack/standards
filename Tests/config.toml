@@ -42,9 +42,9 @@ scopes = [
 subjects = [
     "noris-1.34",
     "noris-1.35",
-    "scaleup-1.34",
     "scaleup-1.35",
     "scaleup-1.36",
+    "scaleup-1.37",
     "syself-1.34",
     "syself-1.35",
     "teuto-1.35",
@@ -71,7 +71,7 @@ scopes = [
     "scs-compatible-kaas",
 ]
 subjects = [
-    # put 1.37 here
+    "scaleup-1.37",
 ]
 workers = 4
 

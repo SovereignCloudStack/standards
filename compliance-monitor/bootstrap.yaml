@@ -122,7 +122,7 @@ accounts:
     delegates:
       - zuul_ci
   - subject: scaleup-1.37
-    # group: scaleup
+    group: scaleup
     delegates:
       - zuul_ci
   - subject: syself-1.36
