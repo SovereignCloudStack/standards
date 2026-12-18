@@ -1,5 +1,6 @@
 from collections import defaultdict
 from datetime import date
+import io
 import logging
 import re
 
@@ -171,3 +172,46 @@ def compute_scs_0104_image_ubuntu_latest(image_lookup_ex, os_distro='ubuntu'):
         logger.error(f"Missing generic {os_distro} image with os_version in {acceptable!r}")
         return False
     return True
+
+
+def compute_scs_0104_custom_image_upload(conn, prefix="_scs-"):
+    """
+    Test custom image upload via Glance as mandated by SCS-0104.
+    """
+    image_name = f"{prefix}scs0104-upload-test"
+    payload = b"\x00" * 1024  # 1 KB valid raw zero-block passing format inspection
+    test_image = None
+
+    try:
+        logger.info(f"Creating image record {image_name}...")
+        test_image = conn.image.create_image(
+            name=image_name,
+            data=io.BytesIO(payload),
+            disk_format="raw",
+            container_format="bare",
+            visibility="private",
+            wait=True,
+        )
+
+        if not test_image or not test_image.id:
+            logger.error("Failed to create and upload custom image")
+            return False
+
+        retrieved = conn.image.get_image(test_image.id)
+        if not retrieved or retrieved.name != image_name or retrieved.status != "active":
+            logger.error(f"Uploaded image verification failed: expected active {image_name}, got {retrieved}")
+            return False
+
+        logger.info(f"Custom image '{image_name}' ({test_image.id}) uploaded and active")
+        return True
+
+    except Exception as e:
+        logger.error(f"Error during SCS-0104 custom image upload test: {e}", exc_info=True)
+        return False
+    finally:
+        if test_image and test_image.id:
+            logger.info(f"Cleaning up custom test image {test_image.id}...")
+            try:
+                conn.image.delete_image(test_image.id, ignore_missing=True)
+            except Exception as e:
+                logger.warning(f"Failed to delete test image {test_image.id}: {e}")
