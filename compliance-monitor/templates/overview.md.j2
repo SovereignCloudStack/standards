@@ -10,13 +10,13 @@ These environments are officially certified by the SCS certification assessment 
 
 | Name  | Description  | Operator  | SCS-compatible IaaS  | HealthMon  |
 |-------|--------------|-----------|----------------------|:----------:|
+| [artcodix Public Cloud](https://sovereigncloudstack.org/en/certified-solution/artcodix-public-cloud/) | Public cloud for customers (2 SCS regions) | artcodix GmbH |
+{#- #} [{{ results | pick(iaas, 'group-artcodix') | summary }}]({{ detail_url('group-artcodix', iaas) }}) {# -#}
+| [HM](https://ohm.muc.cloud.cnds.io/) |
 | [Cloud&amp;Heat IaaS](https://sovereigncloudstack.org/en/certified-solution/cloud-heat/) | Public cloud for customers (1 SCS region) | Cloud&amp;Heat Technologies GmbH |
 {#- #} [{{ results | pick(iaas, 'cah-dd8a') | summary }}]({{ detail_url('cah-dd8a', iaas) }}) {# -#}
 | n/a |
-| [CNDS](https://sovereigncloudstack.org/en/certified-solution/cnds-public-cloud/) | Public cloud for customers (2 SCS regions) | artcodix GmbH |
-{#- #} [{{ results | pick(iaas, 'group-artcodix') | summary }}]({{ detail_url('group-artcodix', iaas) }}) {# -#}
-| [HM](https://ohm.muc.cloud.cnds.io/) |
-| [ScaleUp Open Cloud](https://sovereigncloudstack.org/en/certified-solution/scaleup-technologies-gmbh-co-kg/) | Public cloud for customers (2 SCS regions) | ScaleUp Technologies GmbH & Co. KG |
+| [ScaleUp Open Cloud](https://sovereigncloudstack.org/en/certified-solution/scaleup-open-cloud-iaas/) | Public cloud for customers (2 SCS regions) | ScaleUp Technologies GmbH & Co. KG |
 {#- #} [{{ results | pick(iaas, 'group-scaleup') | summary }}]({{ detail_url('group-scaleup', iaas) }}) {# -#}
 | [HM1](https://health.occ2.scaleup.sovereignit.cloud) [HM2](https://health.occ3.scaleup.sovereignit.cloud) |
 
@@ -29,7 +29,7 @@ These environments are officially certified by the SCS certification assessment 
 | [noris Sovereign Cloud (nSC)](https://sovereigncloudstack.org/en/certified-solution/noris-network-ag/) | Public KaaS cloud based on Gardener (1 SCS configuration) | noris network AG |
 {#- #} [{{ results | pick(kaas, 'group-noris') | summary }}]({{ detail_url('group-noris', kaas) }}) {# -#}
 |
-| [ScaleUp Open Cloud](https://sovereigncloudstack.org/en/certified-solution/scaleup-open-cloud/) | Public KaaS cloud based on Gardener (1 SCS configuration) | ScaleUp Technologies GmbH & Co. KG |
+| [ScaleUp Open Cloud](https://sovereigncloudstack.org/en/certified-solution/scaleup-open-cloud-kaas/) | Public KaaS cloud based on Gardener (1 SCS configuration) | ScaleUp Technologies GmbH & Co. KG |
 {#- #} [{{ results | pick(kaas, 'group-scaleup') | summary }}]({{ detail_url('group-scaleup', kaas) }}) {# -#}
 |
 | [Syself Autopilot](https://sovereigncloudstack.org/en/certified-solution/syself-gmbh/) | KaaS offering based on ClusterStacks (1 SCS configuration) | Syself GmbH |
