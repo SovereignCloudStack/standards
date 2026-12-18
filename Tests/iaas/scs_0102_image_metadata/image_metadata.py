@@ -259,7 +259,10 @@ def compute_scs_0102_prop_uuid_validity(images):
     errors = 0
     for img in images:
         img_uuid_val = img.properties.get("uuid_validity")
-        if img_uuid_val in (None, "none", "notice", "forever"):
+        if img_uuid_val is None:
+            logger.error(f'Image "{img.name}: property uuid_validity MISSING')
+            errors += 1
+        elif img_uuid_val in ("none", "notice", "forever"):
             pass
         elif img_uuid_val[:5] == "last-" and img_uuid_val[5:].isdecimal():
             pass
